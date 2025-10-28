@@ -1,0 +1,130 @@
+1. What is Node.js?
+
+Node.js is a runtime environment that allows you to run JavaScript on the server side.
+
+
+2. What are the features of Node.js?
+
+Fast performance (uses V8 engine)
+Non-blocking I/O
+Cross-platform
+Large package ecosystem (npm)
+Single-threaded but handles many requests
+
+3. What is the difference between Node.js and JavaScript?
+
+JavaScript runs in the browser.
+Node.js runs JavaScript outside the browser (on the server).
+
+4. Is Node.js single-threaded or multi-threaded?
+
+Node.js is single-threaded with an event loop to handle multiple requests asynchronously.
+
+5. What is the V8 engine?
+
+The V8 engine is Google’s open-source JavaScript engine that runs JavaScript code — also used by Node.
+js and Google Chrome.
+
+6. What are the advantages of using Node.js?
+
+Fast and efficient
+Handles many connections
+Uses JavaScript everywhere (frontend + backend)
+Large community support
+ 
+
+7. What is the event loop in Node.js?
+
+The event loop allows Node.js to handle multiple requests asynchronously in a non-blocking way.
+
+8. What is non-blocking I/O?
+
+It means Node.js can start a task and move on to the next without waiting for the first task to finish.
+
+9. What is the difference between synchronous and asynchronous methods in Node.js?
+
+Synchronous: Tasks run one after another (blocking).
+
+Asynchronous: Tasks run without waiting for others to finish (non-blocking).
+
+10. What is the use of require()?
+
+require() is used to import modules (built-in or custom) into a Node.js file.
+
+11. What is module.exports?
+
+module.exports is used to export functions or variables from one module so they can be used in another.
+
+12. How do you create a simple server in Node.js?
+const http = require('http');
+http.createServer((req, res) => {
+  res.end("Hello Node.js");
+}).listen(3000);
+
+13. What are the core modules in Node.js?
+
+Examples:
+http, fs, path, os, url, events, crypto, stream
+
+14. How does Node.js handle child processes?
+
+Using the child_process module (spawn, exec, fork) to run other programs or scripts.
+
+15. What is the role of callbacks in Node.js?
+
+Callbacks are functions passed as arguments and executed after a task finishes, 
+helping handle asynchronous operations.
+
+16. What is a promise in Node.js?
+
+A Promise represents a value that may be available now, later, or never — it helps handle async operations more cleanly.
+
+17. What is async/await?
+
+async/await is syntactic sugar over Promises, making asynchronous code look and behave like synchronous code.
+
+18. How do you handle exceptions in Node.js?
+
+Using try...catch for synchronous and .catch() or error events for asynchronous errors.
+
+19. What is NPM?
+
+NPM (Node Package Manager) is used to install and manage packages (libraries) in Node.js.
+
+20. How do you install a package using npm?
+npm install package-name
+
+21. What is the difference between dependencies and devDependencies?
+
+dependencies: Needed for the app to run.
+
+devDependencies: Needed only for development (like testing tools).
+
+22. What is the purpose of package.json?
+
+It holds project information like name, version, scripts, and dependencies.
+
+23. What is the default entry point of a Node.js app?
+
+By default, it is index.js, unless another file is specified in package.json.
+
+24. What is a REPL in Node.js?
+
+REPL stands for Read-Eval-Print Loop, a Node.js interactive shell to run JavaScript commands directly.
+
+25. How can you create and export custom modules?
+
+Example:
+
+math.js
+
+function add(a, b) {
+  return a + b;
+}
+module.exports = add;
+
+
+main.js
+
+const add = require('./math');
+console.log(add(2, 3)); // Output: 5

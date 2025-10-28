@@ -1,0 +1,152 @@
+1. How do you connect Node.js to MongoDB?
+
+Install MongoDB driver or Mongoose:
+
+npm install mongoose
+
+
+Connect:
+
+const mongoose = require("mongoose");
+mongoose.connect("mongodb://localhost:27017/mydb")
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.log(err));
+
+2. What is Mongoose?
+
+Mongoose is an ODM (Object Data Modeling) library for MongoDB used to manage data through schemas and models in Node.js.
+
+3. How do you define a schema in Mongoose?
+const mongoose = require("mongoose");
+const userSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  age: Number
+});
+const User = mongoose.model("User", userSchema);
+
+4. How do you perform CRUD operations using Mongoose?
+// Create
+await User.create({ name: "John", email: "john@gmail.com" });
+
+// Read
+const users = await User.find();
+
+// Update
+await User.updateOne({ name: "John" }, { age: 25 });
+
+// Delete
+await User.deleteOne({ name: "John" });
+
+5. How do you connect Node.js with MySQL or PostgreSQL?
+
+Install driver:
+
+npm install mysql2   # For MySQL
+npm install pg       # For PostgreSQL
+
+
+Example:
+
+const mysql = require("mysql2");
+const db = mysql.createConnection({ host: "localhost", user: "root", database: "test" });
+db.connect(err => err ? console.log(err) : console.log("MySQL connected"));
+
+6. What is the difference between SQL and NoSQL in Node.js?
+Feature	SQL	NoSQL
+Type	Relational	Non-relational
+Structure	Tables	Collections/Documents
+Example	MySQL, PostgreSQL	MongoDB
+Schema	Fixed	Flexible
+7. How do you perform database transactions in Node.js?
+
+Example (MongoDB):
+
+const session = await mongoose.startSession();
+session.startTransaction();
+// perform operations
+await session.commitTransaction();
+session.endSession();
+
+
+For SQL databases, use BEGIN, COMMIT, and ROLLBACK commands.
+
+8. How do you handle errors in database queries?
+
+Use try...catch blocks:
+
+try {
+  const user = await User.find();
+} catch (error) {
+  console.error("Database Error:", error);
+}
+
+9. What are environment variables and how do you use them securely?
+
+Environment variables store sensitive data (like DB passwords) outside the code.
+Example:
+
+Create .env file:
+
+DB_URI=mongodb://localhost:27017/mydb
+
+
+Use in code:
+
+require("dotenv").config();
+console.log(process.env.DB_URI);
+
+10. How do you hash passwords in Node.js?
+
+Use bcrypt library:
+
+npm install bcrypt
+
+const bcrypt = require("bcrypt");
+const hash = await bcrypt.hash("mypassword", 10);
+
+11. What is bcrypt?
+
+Bcrypt is a password-hashing library that encrypts passwords before storing them in the database for better security.
+
+12. What is JWT and how is it used in authentication?
+
+JWT (JSON Web Token) is used to securely transmit user data between client and server.
+Example:
+
+const jwt = require("jsonwebtoken");
+const token = jwt.sign({ id: 1 }, "secretkey");
+jwt.verify(token, "secretkey");
+
+13. How do you prevent SQL injection in Node.js?
+
+Use prepared statements or parameterized queries
+Example:
+
+db.query("SELECT * FROM users WHERE email = ?", [email]);
+
+
+Never concatenate user input directly into queries.
+
+14. How do you prevent XSS attacks?
+
+Sanitize user input
+
+Use libraries like helmet or xss-clean
+
+Escape HTML before displaying user content
+
+Example:
+
+npm install helmet
+app.use(require("helmet")());
+
+15. What is CORS and how do you handle it in Node.js?
+
+CORS (Cross-Origin Resource Sharing) allows APIs to be accessed from different domains.
+Install and use middleware:
+
+npm install cors
+
+const cors = require("cors");
+app.use(cors());

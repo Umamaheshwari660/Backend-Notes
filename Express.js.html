@@ -1,0 +1,162 @@
+1. What is Express.js?
+
+Express.js is a web application framework for Node.js that helps build web servers and APIs easily.
+
+2. What are the features of Express?
+
+Fast and minimal framework
+
+Middleware support
+
+Routing system
+
+Easy to integrate with databases
+
+Supports RESTful APIs
+
+Template engine support
+
+3. How do you install and start Express?
+npm install express
+
+
+Start Example:
+
+const express = require("express");
+const app = express();
+app.get("/", (req, res) => res.send("Hello Express!"));
+app.listen(3000, () => console.log("Server running on port 3000"));
+
+4. What is middleware in Express?
+
+Middleware is a function that runs before the request reaches the route handler. It can modify requests, responses, or end the request-response cycle.
+
+5. What is the use of app.use()?
+
+app.use() is used to add middleware to the application.
+Example:
+
+app.use(express.json());
+
+6. What are the different types of middleware?
+
+Application-level middleware
+
+Router-level middleware
+
+Built-in middleware (like express.json())
+
+Error-handling middleware
+
+Third-party middleware (like morgan, cors)
+
+7. What is a route in Express?
+
+A route defines how an application responds to a client request for a specific endpoint.
+Example:
+
+app.get("/about", (req, res) => res.send("About Page"));
+
+8. What is the difference between GET, POST, PUT, and DELETE?
+Method	Use
+GET	Retrieve data
+POST	Send data
+PUT	Update existing data
+DELETE	Remove data
+9. How do you define a route parameter?
+
+Route parameters are defined using : before a variable name.
+Example:
+
+app.get("/user/:id", (req, res) => res.send(req.params.id));
+
+10. What is req and res object in Express?
+
+req (Request): Contains data about the HTTP request (like params, body, headers).
+
+res (Response): Used to send a response back to the client.
+
+11. How do you send JSON responses from Express?
+res.json({ message: "Success", status: 200 });
+
+12. How do you handle 404 errors in Express?
+app.use((req, res) => {
+  res.status(404).send("Page Not Found");
+});
+
+13. How do you create a RESTful API in Express?
+
+Example:
+
+app.get("/users", getUsers);
+app.post("/users", addUser);
+app.put("/users/:id", updateUser);
+app.delete("/users/:id", deleteUser);
+
+14. What is next() in Express middleware?
+
+next() is a function that passes control to the next middleware in the chain.
+
+15. How do you parse request bodies in Express?
+
+Use built-in middleware:
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+16. How do you handle file uploads in Express?
+
+Use Multer middleware:
+
+npm install multer
+
+const multer = require("multer");
+const upload = multer({ dest: "uploads/" });
+app.post("/upload", upload.single("file"), (req, res) => {
+  res.send("File uploaded!");
+});
+
+17. What is the purpose of express.static()?
+
+It serves static files (like images, CSS, JS).
+Example:
+
+app.use(express.static("public"));
+
+18. How do you implement authentication in Express?
+
+You can use sessions, bcrypt, or JWT for login systems.
+Example:
+
+app.post("/login", (req, res) => {
+  // verify user and create session or token
+});
+
+19. How do you use JWT in Express?
+npm install jsonwebtoken
+
+
+Example:
+
+const jwt = require("jsonwebtoken");
+const token = jwt.sign({ userId: 1 }, "secretkey");
+jwt.verify(token, "secretkey", (err, decoded) => console.log(decoded));
+
+20. How do you organize routes in Express for large applications?
+
+Create a routes folder
+
+Put routes in separate files
+
+Use app.use() to import them
+Example:
+
+// userRoutes.js
+const express = require("express");
+const router = express.Router();
+router.get("/", (req, res) => res.send("User List"));
+module.exports = router;
+
+// server.js
+const userRoutes = require("./routes/userRoutes");
+app.use("/users", userRoutes);
